@@ -1,0 +1,21 @@
+{
+  "document_name": "KALLURI-SASI-KUMAR.pdf",
+  "document_type": "PDF",
+  "extraction_timestamp": "2026-05-31T15:37:36.025067",
+  "status": "success",
+  "metadata": {
+    "num_pages": 2,
+    "producer": "pdfTeX-1.40.26",
+    "creator": "LaTeX with hyperref"
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "KALLURI SASI KUMAR\nPhone:+91 9059377967 | kallurisasikumar1@gmail.com | linkedin.com | github.com | Portfolio\nABOUT ME\nB.Tech graduate in Arti\ufb01cial Intelligence and Data Science with a strong foundation in data analysis, machine learning,\nand visualization. As a fresher, experienced in working with real-world datasets and building projects like AI-based\nquery systems and resume generators. Skilled in Python, SQL, Excel, Power BI, and Tableau, with basic knowledge of\nGenerative AI and deep learning. Passionate about leveraging data to drive insights and support business\nEDUCATION\nB.TECH, QIS College, CGPA: 8.34 Sep 2022 \u2013 May 2026\nINTER, Sri Chaithanya Jr. College, Vijayawada, Marks: 872/1000 Jun 2020 \u2013 Mar 2022\nClass X, Z.P .H.S Naladalapuru, Marks: 570/600 Apr 2020\nPROJECTS\nT ourMind AI \u2013 Full Stack Travel Recommendation System | React, MongoDB, REST APIs, Backend Development FEB 2026\n\u2013 Developed a full-stack web application using React and backend technologies.\n\u2013 Built RESTful APIs and integrated MongoDB for ef\ufb01cient data management.\n\u2013 Implemented business logic for generating personalized travel recommendations.\n\u2013 Designed a responsive and user-friendly interface for seamless interaction.\nResume Generator \u2013 Dynamic Web Application | HTML, CSS, JavaScript, Frontend Development MAR 2026\n\u2013 Built a dynamic web application to generate structured resumes from user input.\n\u2013 Implemented form validation and real-time content rendering using JavaScript.\n\u2013 Designed a responsive UI using HTML, CSS, and JavaScript for improved usability.\n\u2013 Enabled live preview functionality for enhanced user experience.\nFlask Weather App \u2013 Weather Forecast Web App | Python, Flask, API Integration, Backend Development JAN 2026\n\u2013 Developed a Flask-based backend application to fetch real-time weather data.\n\u2013 Integrated external APIs for dynamic data retrieval and display.\n\u2013 Implemented routing and request handling for ef\ufb01cient user input processing.\n\u2013 Designed a simple and intuitive UI to present weather information.\nWORK/INTERNSHIP EXPERIENCE\nData Science Intern \u2014 CODESOFT Oct 2024 \u2013 Nov 2024\n\u2013 Worked on data cleaning, analysis, and visualization .\n\u2013 Built ML models for spam detection and forecasting.\n\u2013 Improved preprocessing, model building, and evaluation skills.\nAI Virtual Intern \u2014 Google Cloud Career Program Jan 2025 \u2013 Feb 2025\n\u2013 Worked on Generative AI with Google Cloud tools.\n\u2013 Developed skills in Vertex AI, Gemini API, and prompt engineering .\n\u2013 Built and deployed ML models in cloud environments.\nCERTIFICATIONS\nTCS iON Young Professional Program Mar 2025 \u2013 Apr 2025\nTATA Forage Data Visualization Aug 2024\nIBM Data Analytics Certi\ufb01cate Mar 2025"
+    },
+    {
+      "page_number": 2,
+      "text": "SKILLS\nProgramming T ools: Python, SQL, Java(Basic), Gen-AI, Deep Learning(Basic),Power BI, Tableau, Excel\nData Science: Machine Learning, Data Analysis, Data Visualization, AI\nLanguages: Telugu, English, Hindi (Basic)"
+    }
+  ]
+}

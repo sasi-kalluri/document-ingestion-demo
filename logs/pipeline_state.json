@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "nodes": {
+    "apim": "success",
+    "storage": "success",
+    "eg-upload": "success",
+    "function": "success",
+    "logic-app": "success",
+    "ai-indexing": "success",
+    "eg-push": "success",
+    "agent": "success"
+  },
+  "connectors": {
+    "apim-storage": "active",
+    "storage-eg": "active",
+    "eg-fa": "active",
+    "fa-la": "active",
+    "la-ai": "active",
+    "ai-eg": "active",
+    "eg-agent": "active"
+  },
+  "last_payload_path": "C:\\Users\\91900\\Documents\\document-ingestion-demo\\payloads\\KALLURI-SASI-KUMAR_559a94fe.payload.json",
+  "last_content_path": "C:\\Users\\91900\\Documents\\document-ingestion-demo\\content_json\\KALLURI-SASI-KUMAR_559a94fe.content.json"
+}

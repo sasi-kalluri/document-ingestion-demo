@@ -1,0 +1,16 @@
+{
+  "document_name": "test_policy.docx",
+  "document_type": "DOCX",
+  "extraction_timestamp": "2026-05-31T14:48:02.259061",
+  "status": "success",
+  "metadata": {
+    "num_paragraphs": 5,
+    "num_pages": 1
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "Azure Simulation Invoice Policy\n\nThis document outlines the invoice validation rules for our local APIM architecture.\n\nRule 1: The maximum invoice approval limit for standard engineers is $5000 USD.\n\nRule 2: Any invoices exceeding $5000 USD must be routed to the Logic App manager for manual approval.\n\nRule 3: Original receipts must be stored in the uploads blob container."
+    }
+  ]
+}

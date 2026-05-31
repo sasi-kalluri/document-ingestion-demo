@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Document Ingestion Simulator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fab fa-microsoft"></i>
+                    <span>Azure Ingestion Sim</span>
+                </div>
+                <div class="azure-badge">Local Simulation</div>
+            </div>
+            <div class="header-right">
+                <div class="mode-selector">
+                    <span class="status-dot online"></span>
+                    <span id="api-status">Connecting to Services...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Top Ingestion Control & Upload Block -->
+        <section class="control-panel card">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Document Ingestion Gateway</h2>
+                <p>Upload documents (PDF or DOCX) to trigger the simulated Azure ingestion flow.</p>
+            </div>
+            <div class="upload-area-container">
+                <form id="upload-form" class="upload-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="uploader-name">Uploader Name</label>
+                            <input type="text" id="uploader-name" name="uploader" placeholder="e.g. John Doe" value="Azure Engineer">
+                        </div>
+                        <div class="input-group">
+                            <label for="api-key">Simulated APIM Key</label>
+                            <input type="password" id="api-key" name="api_key" placeholder="sec_..." value="default_key">
+                        </div>
+                    </div>
+                    <div class="drop-zone" id="drop-zone">
+                        <i class="fa-solid fa-file-pdf file-icon pdf-color"></i>
+                        <i class="fa-solid fa-file-word file-icon docx-color"></i>
+                        <div class="drop-zone-text">
+                            Drag & drop your document here, or <span class="browse-link">browse files</span>
+                        </div>
+                        <div class="drop-zone-subtext">Supports PDF and DOCX (Max 10MB)</div>
+                        <input type="file" id="file-input" name="file" accept=".pdf,.docx" style="display: none;">
+                    </div>
+                    <div id="file-info" class="file-info" style="display: none;">
+                        <span class="file-name-text"><i class="fa-solid fa-file-invoice"></i> <span id="selected-file-name">invoice.pdf</span></span>
+                        <button type="button" class="btn btn-danger btn-sm" id="remove-file-btn"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="upload-submit-btn" disabled>
+                        <i class="fa-solid fa-play"></i> Run Ingestion Pipeline
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Pipeline Flowchart Visualizer -->
+        <section class="pipeline-section card">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-network-wired"></i> Live Ingestion Pipeline</h2>
+                <p>Observe the document lifecycle flowing through simulated decoupled Azure services.</p>
+            </div>
+            <div class="pipeline-visualizer">
+                <!-- Row 1: Upload Ingestion -->
+                <div class="pipeline-row">
+                    <!-- APIM Card -->
+                    <div class="pipeline-card" id="node-apim">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="node-title">APIM Gateway</div>
+                        <div class="node-desc">API Key & Throttling</div>
+                    </div>
+                    
+                    <div class="pipeline-connector" id="conn-apim-storage"><div class="flow-line"></div></div>
+
+                    <!-- Storage Account Raw -->
+                    <div class="pipeline-card" id="node-storage">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="node-title">Storage /uploads</div>
+                        <div class="node-desc">Raw Blob BlobCreated</div>
+                    </div>
+
+                    <div class="pipeline-connector" id="conn-storage-eg"><div class="flow-line"></div></div>
+
+                    <!-- Event Grid -->
+                    <div class="pipeline-card" id="node-eg-upload">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="node-title">Event Grid (Upload)</div>
+                        <div class="node-desc">Pub-Sub Event Routing</div>
+                    </div>
+
+                    <div class="pipeline-connector" id="conn-eg-fa"><div class="flow-line"></div></div>
+
+                    <!-- Function App -->
+                    <div class="pipeline-card" id="node-function">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="node-title">Function App</div>
+                        <div class="node-desc">Blob EventTrigger</div>
+                    </div>
+                </div>
+
+                <!-- Vertical Down Connector -->
+                <div class="pipeline-row-connector">
+                    <div class="vertical-connector" id="conn-fa-la"><div class="flow-line-vertical"></div></div>
+                </div>
+
+                <!-- Row 2: Processing & Indexing -->
+                <div class="pipeline-row reverse">
+                    <!-- Agent Card -->
+                    <div class="pipeline-card" id="node-agent">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="node-title">OpenAI Agent</div>
+                        <div class="node-desc">Retrieval Grounding</div>
+                    </div>
+
+                    <div class="pipeline-connector reverse" id="conn-eg-agent"><div class="flow-line"></div></div>
+
+                    <!-- Event Grid Push -->
+                    <div class="pipeline-card" id="node-eg-push">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+                        <div class="node-title">Event Grid (Push)</div>
+                        <div class="node-desc">IndexingCompleted</div>
+                    </div>
+
+                    <div class="pipeline-connector reverse" id="conn-ai-eg"><div class="flow-line"></div></div>
+
+                    <!-- AI Indexing FAISS -->
+                    <div class="pipeline-card" id="node-ai-indexing">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <div class="node-title">AI Indexing (FAISS)</div>
+                        <div class="node-desc">Chunking & Embeddings</div>
+                    </div>
+
+                    <div class="pipeline-connector reverse" id="conn-la-ai"><div class="flow-line"></div></div>
+
+                    <!-- Logic App Orchestration -->
+                    <div class="pipeline-card" id="node-logic-app">
+                        <div class="node-status"><i class="fa-solid fa-circle-notch fa-spin"></i><span>Idle</span></div>
+                        <div class="node-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                        <div class="node-title">Logic App</div>
+                        <div class="node-desc">Payload & Extraction Flow</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Lower Grid -->
+        <div class="main-grid">
+            <!-- Left Side: Chat Interface -->
+            <section class="chat-section card">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-comments"></i> Cognitive Agent Chat</h2>
+                    <p>Ask questions and interact with the AI Agent grounded on the uploaded files.</p>
+                </div>
+                <div class="chat-box" id="chat-box">
+                    <div class="chat-message agent">
+                        <div class="message-bubble">
+                            Hello! I am your local Azure Ingestion Agent. Once you upload a document and the pipeline completes, I'll be ready to answer your questions with citations.
+                        </div>
+                        <div class="message-meta">Agent • Just now</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask a question about the document..." disabled>
+                    <button id="chat-send-btn" class="btn btn-primary" disabled><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </section>
+
+            <!-- Right Side: JSON Explorer & Terminal Logs -->
+            <section class="explorer-section card">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="tab-logs"><i class="fa-solid fa-terminal"></i> Terminal Logs</button>
+                    <button class="tab-btn" data-tab="tab-payload"><i class="fa-solid fa-file-code"></i> Payload JSON</button>
+                    <button class="tab-btn" data-tab="tab-content"><i class="fa-solid fa-file-lines"></i> Content JSON</button>
+                    <button class="tab-btn" data-tab="tab-faiss"><i class="fa-solid fa-circle-nodes"></i> FAISS Indexes</button>
+                </div>
+                <div class="tab-body">
+                    <!-- Logs tab -->
+                    <div class="tab-content-panel active" id="tab-logs">
+                        <div class="terminal-container">
+                            <div class="terminal-header">
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-dot"></span>
+                                <span class="terminal-title">pipeline.log</span>
+                                <button class="clear-logs-btn" id="clear-logs-btn" title="Clear Logs"><i class="fa-solid fa-ban"></i></button>
+                            </div>
+                            <div class="terminal-body" id="log-terminal">
+                                <div class="log-line system">[SYSTEM] Ready to simulate Azure Ingestion flow. Please upload a document.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Payload tab -->
+                    <div class="tab-content-panel" id="tab-payload">
+                        <pre><code class="language-json" id="payload-viewer">// No payload generated yet. Upload a document to trigger the Logic App workflow.</code></pre>
+                    </div>
+                    <!-- Content tab -->
+                    <div class="tab-content-panel" id="tab-content">
+                        <pre><code class="language-json" id="content-viewer">// No content extracted yet. The Content Understanding service will write output here.</code></pre>
+                    </div>
+                    <!-- FAISS tab -->
+                    <div class="tab-content-panel" id="tab-faiss">
+                        <div class="faiss-stats-container">
+                            <div class="stat-card">
+                                <div class="stat-num" id="faiss-docs-count">0</div>
+                                <div class="stat-label">Indexed Documents</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" id="faiss-chunks-count">0</div>
+                                <div class="stat-label">Total Text Chunks</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" id="faiss-mode">TF-IDF Fallback</div>
+                                <div class="stat-label">Embedding Engine</div>
+                            </div>
+                        </div>
+                        <div class="index-items-header">Currently Indexed Chunks:</div>
+                        <ul class="index-items-list" id="faiss-items-list">
+                            <li class="empty-item">Vector database index is currently empty.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Details Overlay Modal -->
+    <div class="modal-backdrop" id="modal-backdrop" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Service Details</h3>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

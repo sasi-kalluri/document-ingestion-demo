@@ -1,0 +1,16 @@
+{
+  "document_name": "test_policy.docx",
+  "document_type": "DOCX",
+  "extraction_timestamp": "2026-05-31T14:46:18.670842",
+  "status": "success",
+  "metadata": {
+    "num_pages": 1,
+    "num_paragraphs": 1
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "Mock DOCX text extraction fallback for test_policy.docx."
+    }
+  ]
+}
